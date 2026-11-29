@@ -55,7 +55,7 @@ async function getAllGames(req, res) {
     }
     async function getOneGame(req, res) {
         try {
-            const oneGame = await Game.findById(req.params.gameId.populate('owner', 'username'))
+            const oneGame = await Game.findById(req.params.gameId).populate('owner', 'username')
 
             if (!oneGame) {
                 return res.status(404).json({ message: 'Game not found' })
@@ -79,7 +79,7 @@ async function getAllGames(req, res) {
 
                 }
                 if (!foundGame.owner.equals(req.user._id)) {
-                    return res.status(404).json({ message: 'You are not able to change this game' })
+                    return res.status(403).json({ message: 'You are not able to change this game' })
                 }
 
                 const updatedGame = await Game.findByIdAndUpdate(req.params.gameId, {
