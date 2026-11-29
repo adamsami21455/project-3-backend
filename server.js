@@ -10,6 +10,7 @@ const connectToDB = require('./config/db.js')
 // Routes Import
 const authRoutes = require('./routes/auth.routes')
 const reviewRoutes = require('./routes/review.routes')
+const gameRoutes = require('./routes/game.routes')
 
 
 // Middleware
@@ -26,6 +27,7 @@ app.use(morgan('dev'))
 // Routes
 app.use('/auth',authRoutes)
 app.use('/', reviewRoutes)
+app.use('/games',gameRoutes)
 
 
 
