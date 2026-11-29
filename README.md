@@ -1,4 +1,4 @@
-# GameVault Backend API
+# GameLib Backend API
 
 ## Overview
 
