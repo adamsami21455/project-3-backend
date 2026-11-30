@@ -1,6 +1,6 @@
 
 const Game = require('../models/Game')
-const Review = require('../models/Review')
+
 
 async function createReview(req,res){
     try{
