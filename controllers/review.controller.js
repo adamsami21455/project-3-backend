@@ -101,5 +101,6 @@ module.exports = {
     getAllReviews,
     getOneReview,
     updateOneReview,
+    
     deleteOneReview
 }
