@@ -1,4 +1,4 @@
-
+const Review = require('../models/Review')
 const Game = require('../models/Game')
 
 
@@ -101,5 +101,6 @@ module.exports = {
     getAllReviews,
     getOneReview,
     updateOneReview,
+    
     deleteOneReview
 }
