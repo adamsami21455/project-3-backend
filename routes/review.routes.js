@@ -12,9 +12,6 @@ router.get('/reviews/:reviewId', verifyToken, reviewController.getOneReview)
 
 router.put('/reviews/:reviewId', verifyToken, reviewController.updateOneReview)
 
-
-
-
 router.delete('/reviews/:reviewId', verifyToken, reviewController.deleteOneReview)
 
 module.exports = router

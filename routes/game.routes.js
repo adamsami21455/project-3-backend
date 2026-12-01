@@ -1,7 +1,7 @@
 const express = require('express')
 const router = express.Router()
 
-const gameController = ('../controllers/game.controller')
+const gameController = require('../controllers/game.controller')
 const verifyToken = require('../middleware/verifyToken')
 
 router.post('/', verifyToken, gameController.createGame)
@@ -17,4 +17,5 @@ router.put('/:gameId', verifyToken, gameController.updateOneGame)
 router.delete('/:gameId', verifyToken, gameController.deleteOneGame)
 
 
+module.exports = router
 
