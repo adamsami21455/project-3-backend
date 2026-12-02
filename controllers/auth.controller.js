@@ -6,7 +6,6 @@ async function signUp(req, res) {
   try {
     const { username, password } = req.body;
 
-    // Validation
     if (!username || !password) return res.status(400).json({message: "Username and password are required.",});
     if (password.length < 6) return res.status(400).json({message: "Password must be more than 6 characters",});
 
@@ -21,7 +20,6 @@ async function signUp(req, res) {
       .status(201)
       .json({ username: user.username, _id, createdAt, updatedAt });
   } catch (err) {
-    console.log(err);
     if (err.name === "ValidationError") {
       return res.status(400).json({
         message: err.message,
@@ -33,6 +31,7 @@ async function signUp(req, res) {
       });
     }
 
+    console.log(err);
     return res.status(500).json({
       message: "Internal Server Error",
     });
@@ -61,7 +60,6 @@ async function signIn(req, res) {
       return res.status(401).json({ message: "Invalid credentials." });
     }
 
-    // Construct the payload
     const payload = { username: user.username, _id: user._id };
 
 

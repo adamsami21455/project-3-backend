@@ -20,7 +20,6 @@ This repository contains the Node.js, Express and MongoDB backend for **GameLib*
 - **dotenv** – environment variables
 - **Morgan** – HTTP request logging
 - **CORS** – lets the frontend talk to the API
-- **express-rate-limit** – rate limiting
 
 ## Features
 
@@ -31,9 +30,8 @@ This repository contains the Node.js, Express and MongoDB backend for **GameLib*
 - Filtering a library by status and platform
 - MongoDB relationships between users, games and reviews
 - Ownership-based authorization (only owners can edit or delete their games and reviews)
-- Request validation, including ObjectId checks on route parameters
-- Rate limiting on sign-in attempts and general requests
-- Clear error handling with proper status codes
+- Validation with clear messages (required fields, ratings from 1 to 5, allowed platforms and statuses)
+- Error handling with proper status codes (400, 401, 403, 404, 409, 500)
 - Passwords are hashed and never returned in responses
 
 ## Project Structure
@@ -68,7 +66,7 @@ backend/
 |---|---|
 | `config` | MongoDB connection setup |
 | `controllers` | HTTP request and response handling |
-| `middleware` | Authentication, ObjectId validation and rate limiting |
+| `middleware` | `verifyToken` checks the JWT on protected routes |
 | `models` | Mongoose schemas and models |
 | `routes` | Express route definitions |
 | `server.js` | Express app setup, middleware, routes, database connection and server startup |
@@ -165,7 +163,7 @@ http://localhost:3000
 | `updatedAt` | Date | Generated automatically |
 
 ## Entity Relationships
-![alt text](<Screenshot 2026-12-02 125217.png>)
+![GameLib ERD](<Screenshot 2026-12-02 125217.png>)
 
 - A **User** owns many **Games**.
 - A **User** writes many **Reviews**.
@@ -224,11 +222,12 @@ Authenticated routes need the header `Authorization: Bearer <token>`.
 | 403 | Signed in but not the owner of the resource |
 | 404 | Resource not found or invalid ID |
 | 409 | Username already exists |
-| 429 | Too many requests or sign-in attempts |
 | 500 | Unexpected server error |
 
 ## Future Enhancements
 
+- Rate limiting on sign-in attempts with express-rate-limit
+- Admin role with routes to manage all users, games and reviews
 - Automated API tests with Jest and Supertest
 - Search for games by title
 - Integration with the RAWG video game database to auto-fill titles and cover art
