@@ -77,6 +77,55 @@ backend/
 
 ### Prerequisites
 
+Install:
+
+- [Node.js](https://nodejs.org/)
+- MongoDB locally, or a [MongoDB Atlas](https://www.mongodb.com/atlas) account
+- [nodemon](https://www.npmjs.com/package/nodemon) for the development server: `npm install -g nodemon`
+
+### Installation
+
+#### 1. Clone the repository
+
+```bash
+git clone https://github.com/adamsami21455/project-3-backend.git
+cd project-3-backend
+```
+
+#### 2. Install dependencies
+
+```bash
+npm install
+```
+
+#### 3. Create the environment file
+
+Create `.env` in the root directory:
+
+```
+PORT=3000
+MONGODB_URI=your-connection-string
+CLIENT_URL=http://localhost:5173
+JWT_SECRET=unique-password-no-one-would-guess
+```
+
+#### 4. Start the development server
+
+```bash
+npm run dev
+```
+
+Or run it without nodemon:
+
+```bash
+npm start
+```
+
+The API should be available at:
+
+```
+http://localhost:3000
+```
 
 ## Database Models
 
@@ -116,6 +165,23 @@ backend/
 | `updatedAt` | Date | Generated automatically |
 
 ## Entity Relationships
+![alt text](<Screenshot 2026-12-02 125217.png>)
+
+- A **User** owns many **Games**.
+- A **User** writes many **Reviews**.
+- A **Game** has many **Reviews**. Deleting a game also deletes its reviews.
+
+## API Base URL
+
+Local development:
+
+```
+http://localhost:3000
+```
+
+## Endpoints
+
+Authenticated routes need the header `Authorization: Bearer <token>`.
 
 ### Auth
 
@@ -141,6 +207,7 @@ backend/
 | Method | Endpoint | Access | Description |
 |---|---|---|---|
 | GET | `/games/:gameId/reviews` | Authenticated | Get all reviews for a game |
+| GET | `/reviews/:reviewId` | Authenticated | Get one review |
 | POST | `/games/:gameId/reviews` | Authenticated | Write a review on a game |
 | PUT | `/reviews/:reviewId` | Author | Update your review |
 | DELETE | `/reviews/:reviewId` | Author | Delete your review |
@@ -151,6 +218,7 @@ backend/
 |---|---|
 | 200 | Successful request |
 | 201 | Resource created |
+| 204 | Review deleted, no response body |
 | 400 | Invalid request (missing fields, password too short, validation error) |
 | 401 | Missing, invalid or expired token, or wrong username/password |
 | 403 | Signed in but not the owner of the resource |
@@ -172,8 +240,8 @@ backend/
 
 | Name | GitHub | Responsibilities |
 |---|---|---|
-| Adam Alabbasi | [GitHub profile](https://github.com/adamsami21455) | Authentication, Review API |
-| Hamad Abdulla | [GitHub profile](https://github.com/) | Game API |
+| Adam Alabbasi | [adamsami21455](https://github.com/adamsami21455) | Authentication, Game API |
+| Hamad Abdulla | [hamad802n](https://github.com/hamad802n) | Review API |
 
 ## Credits
 - GA Material
