@@ -239,7 +239,7 @@ Authenticated routes need the header `Authorization: Bearer <token>`.
 
 | Name | GitHub | Responsibilities |
 |---|---|---|
-| Adam Alabbasi | [adamsami21455](https://github.com/adamsami21455) | Authentication, Game API |
+| Adam Alabbasi | [adamsami21455](https://github.com/adamsami21455) | Game API |
 | Hamad Abdulla | [hamad802n](https://github.com/hamad802n) | Review API |
 
 ## Credits
