@@ -15,7 +15,7 @@ async function createReview(req,res){
             rating,
             body,
             game: req.params.gameId,
-            author: req.user._id // id of the logged in user
+            author: req.user._id
         })
         res.status(201).json(newReview)
 
